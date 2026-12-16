@@ -1,0 +1,18 @@
+{#
+    impersonate::banner shows that the session is impersonating someone, with a button that
+    leaves. It reads the `impersonation` value (a crenspire_impersonate::State) that the
+    middleware shares, so include it anywhere: {% include "impersonate::banner" %}
+
+    Override it in resources/views/vendor/impersonate/banner.html.
+#}
+{%- if impersonation and impersonation.active %}
+<div class="impersonate-banner" role="status" style="display:flex;gap:1rem;align-items:center;justify-content:center;padding:.5rem 1rem;background:#fef3c7;color:#78350f;font:14px/1.4 system-ui,sans-serif;border-bottom:1px solid #f59e0b">
+    <span>You are impersonating another user{% if impersonation.expires_at %} until {{ impersonation.expires_at|date("%H:%M UTC") }}{% endif %}.</span>
+    {%- if impersonation.leave_url %}
+    <form method="POST" action="{{ impersonation.leave_url }}" style="margin:0">
+        {{ csrf_field() }}
+        <button type="submit">Leave impersonation</button>
+    </form>
+    {%- endif %}
+</div>
+{%- endif %}

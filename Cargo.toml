@@ -1,0 +1,24 @@
+[package]
+name = "crenspire-impersonate"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+repository = "https://github.com/crenspire/laravel-rust-impersonate"
+description = "User impersonation for Laravel Rust: log in as another user and back, with abilities, a TTL, protected routes, a banner view, and events."
+keywords = ["laravel", "impersonate", "impersonation", "authentication", "support"]
+categories = ["web-programming", "authentication"]
+readme = "README.md"
+include = ["src/**", "resources/**", "Cargo.toml", "README.md", "LICENSE"]
+
+[lib]
+name = "crenspire_impersonate"
+
+[dependencies]
+laravel-rust = { version = "0.3", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+
+[dev-dependencies]
+laravel-rust = { version = "0.3", default-features = false, features = ["database-sqlite", "minijinja"] }
