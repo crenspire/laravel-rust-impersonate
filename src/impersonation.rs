@@ -191,7 +191,7 @@ impl<U: Impersonatable> Impersonation<U> {
 
     /// Ends the session on this device only. Unlike [`Auth::logout`], it doesn't give the user a
     /// new remember token, so the impersonated user's remember cookies on their own devices keep
-    /// working. Laravel Rust 0.3 has no public logout for one device, so this invalidates the
+    /// working. Laravel Rust 0.4 has no public logout for one device, so this invalidates the
     /// session, which drops the login from the next request on.
     fn logout_this_device(&self) -> laravel::Result<()> {
         self.session.invalidate()

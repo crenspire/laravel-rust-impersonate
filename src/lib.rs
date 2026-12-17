@@ -48,7 +48,7 @@
 //! | `IMPERSONATE_LEAVE_REDIRECT` | none | Where the leave route redirects, instead of back. |
 //! | `IMPERSONATE_LOG_KEY` | `impersonator` | The context key that puts the impersonator's ID on log lines. |
 //!
-//! The package targets Laravel Rust 0.3, which is in beta, and may need changes when the framework
+//! The package targets Laravel Rust 0.4, which is in beta, and may need changes when the framework
 //! releases breaking changes.
 
 #![warn(missing_docs)]
